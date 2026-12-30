@@ -1,0 +1,39 @@
+version: 2
+updates:
+  # Only the root: projects/ngx-intl-tel-input/package.json has the published peer ranges, which a person decides.
+  # The one dev dependency it lists is installed from the root too.
+  - package-ecosystem: 'npm'
+    directory: '/'
+    schedule: {interval: 'weekly'}
+    cooldown: {default-days: 3}
+    groups:
+      minor-and-patch:
+        patterns: ['*']
+        update-types: ['minor', 'patch']
+    ignore:
+      # A new Angular major is planned by hand, with everything that has to move with it
+      - dependency-name: '@angular/*'
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@angular-devkit/*'
+        update-types: ['version-update:semver-major']
+      - dependency-name: 'ng-packagr'
+        update-types: ['version-update:semver-major']
+      - dependency-name: 'ngx-bootstrap'
+        update-types: ['version-update:semver-major']
+      # Each Angular version supports a fixed range of these two: Angular 19 needs TypeScript < 5.9 and zone.js 0.15
+      - dependency-name: 'typescript'
+        update-types: ['version-update:semver-major', 'version-update:semver-minor']
+      - dependency-name: 'zone.js'
+        update-types: ['version-update:semver-major', 'version-update:semver-minor']
+      # The component's template and CSS use class names that intl-tel-input 21 removed (iti__selected-flag,
+      # iti__flag-container), and the published package asks for ^19 as a peer dependency
+      - dependency-name: 'intl-tel-input'
+        update-types: ['version-update:semver-major']
+  - package-ecosystem: 'github-actions'
+    directory: '/'
+    schedule: {interval: 'weekly'}
+    cooldown: {default-days: 3}
+    groups:
+      minor-and-patch:
+        patterns: ['*']
+        update-types: ['minor', 'patch']
